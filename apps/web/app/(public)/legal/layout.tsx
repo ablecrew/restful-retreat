@@ -10,10 +10,8 @@ export default function LegalLayout({ children }: { children: ReactNode }) {
                 <p className="eyebrow">Legal &amp; policies</p>
                 <h1 className="mt-3 text-4xl">How we work</h1>
                 <p className="mt-3 text-sm leading-relaxed text-charcoal/65">
-                    These documents are comprehensive drafts prepared for owner review. Sections
-                    marked <strong>[OWNER REVIEW REQUIRED]</strong> are placeholders and are not
-                    binding until approved by the owner and reviewed by a qualified legal
-                    professional.
+                    Review our policies and guidelines to understand how Restful Retreat
+                    manages bookings, payments, privacy, and guest services.
                 </p>
             </div>
             <nav aria-label="Legal documents" className="mt-6 flex flex-wrap gap-2">

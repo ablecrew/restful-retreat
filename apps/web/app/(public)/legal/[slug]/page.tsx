@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle } from "lucide-react";
 import { legalDocuments, legalSlugs } from "@/lib/legal";
 
 export function generateStaticParams() {
@@ -54,13 +53,9 @@ async function LegalDocumentContent({
                 </p>
                 <h1 className="mt-2 text-3xl sm:text-4xl">{doc.title}</h1>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal/65">{doc.summary}</p>
-                <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-warning-border bg-warning-soft px-4 py-3 text-xs text-warning">
-                    <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <p>
-                        <strong>Last updated:</strong> {doc.updated}. Draft content only —
-                        publication requires owner approval and legal review.
-                    </p>
-                </div>
+                <p className="mt-4 text-xs text-charcoal/45">
+                    <strong>Last updated:</strong> {doc.updated}
+                </p>
 
                 <div className="legal-prose mt-6">
                     {doc.sections.map((section) => (
@@ -76,9 +71,9 @@ async function LegalDocumentContent({
                                     ))}
                                 </ul>
                             ) : null}
-                            {section.ownerReview ? (
-                                <p className="owner-review">{section.ownerReview}</p>
-                            ) : null}
+                            {/*{section.ownerReview ? (*/}
+                            {/*    <p className="owner-review">{section.ownerReview}</p>*/}
+                            {/*) : null}*/}
                         </section>
                     ))}
                 </div>

@@ -1,3 +1,4 @@
+
 export type LegalSection = {
     id: string;
     heading: string;
@@ -20,16 +21,15 @@ export const legalDocuments: Record<string, LegalDocument> = {
         title: "Privacy Policy",
         summary:
             "How Restful Retreat collects, uses and protects personal information when you browse, reserve a stay or pay for a booking.",
-        updated: "Draft — not yet approved",
+        updated: "28 November 2026",
         sections: [
             {
                 id: "introduction",
                 heading: "1. Introduction and scope",
                 paragraphs: [
                     "Restful Retreat operates a boutique accommodation booking service in Kusa, along the Katito–Kendu Bay Road, Kenya. This policy explains how personal information is handled across this website and the services available through it.",
-                    "This is a draft structure prepared for owner review. It describes the data the platform actually processes today and marks every item that requires approved business or legal input.",
+                    "This policy describes the data the platform processes and how that information is used, stored and protected.",
                 ],
-
             },
             {
                 id: "information-collected",
@@ -68,7 +68,6 @@ export const legalDocuments: Record<string, LegalDocument> = {
                     "Payments are handled by Paystack (card and mobile money) and, where enabled, Safaricom M-Pesa through a direct STK push integration. We create and store a payment reference, the chosen provider, the amount, the currency, the phone number supplied for mobile money, and the status reported by the provider.",
                     "Card details are entered on the payment provider's own checkout page. Restful Retreat does not receive or store full card numbers, CVVs or mobile-money PINs.",
                 ],
-
             },
             {
                 id: "technical-information",
@@ -76,7 +75,6 @@ export const legalDocuments: Record<string, LegalDocument> = {
                 paragraphs: [
                     "Server logs may record request paths, timestamps and error information needed to operate and secure the service. Logs are not intended to contain passwords or full payment details.",
                 ],
-
             },
             {
                 id: "cookies",
@@ -104,7 +102,6 @@ export const legalDocuments: Record<string, LegalDocument> = {
                     "Booking information is shared with the owner of the property you reserve to the extent needed to host your stay. Payment providers receive the information needed to process a transaction.",
                     "We do not sell personal information.",
                 ],
-
             },
             {
                 id: "processors",
@@ -120,7 +117,6 @@ export const legalDocuments: Record<string, LegalDocument> = {
                 paragraphs: [
                     "Account and reservation records are stored in a PostgreSQL database hosted by Supabase. Only the Restful Retreat backend service connects to it; the website itself holds no database credentials. Passwords are hashed with BCrypt, and administrative capabilities are enforced by the backend rather than the interface.",
                 ],
-
             },
             {
                 id: "retention",
@@ -165,7 +161,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
                 id: "changes",
                 heading: "17. Policy changes",
                 paragraphs: [
-                    "This policy will be updated when the way we handle information changes. The effective date will be shown at the top of the page once approved.",
+                    "This policy will be updated when the way we handle information changes. The effective date is shown at the top of the page.",
                 ],
             },
             {
@@ -177,12 +173,13 @@ export const legalDocuments: Record<string, LegalDocument> = {
             },
         ],
     },
+
     "terms-and-conditions": {
         slug: "terms-and-conditions",
         title: "Terms & Conditions",
         summary:
             "The basis on which Restful Retreat offers accommodation discovery, reservations and payment on this website.",
-        updated: "Draft — not yet approved",
+        updated: "28 November 2026",
         sections: [
             {
                 id: "introduction",
@@ -190,13 +187,12 @@ export const legalDocuments: Record<string, LegalDocument> = {
                 paragraphs: [
                     "These terms govern the use of the Restful Retreat booking platform and any reservation made through it. By creating an account or making a reservation you agree to them.",
                 ],
-
             },
             {
                 id: "definitions",
                 heading: "2. Definitions",
                 paragraphs: [
-                    "\u201cRestful Retreat\u201d, \u201cwe\u201d and \u201cus\u201d refer to the accommodation business operating under that name in Kusa, Kenya. \u201cGuest\u201d means a person who reserves accommodation. \u201cOwner\u201d means a person permitted to publish accommodation on the platform. \u201cReservation\u201d means a booking record created through the platform, which becomes confirmed only after payment is verified.",
+                    "“Restful Retreat”, “we” and “us” refer to the accommodation business operating under that name in Kusa, Kenya. “Guest” means a person who reserves accommodation. “Owner” means a person permitted to publish accommodation on the platform. “Reservation” means a booking record created through the platform, which becomes confirmed only after payment is verified.",
                 ],
             },
             {
@@ -261,14 +257,14 @@ export const legalDocuments: Record<string, LegalDocument> = {
                 id: "cancellation",
                 heading: "11. Cancellation and modification policy",
                 paragraphs: [
-                    "The cancellation windows, fees and modification rules are set out in the Cancellation Policy. Those rules have not yet been approved and are displayed as placeholders.",
+                    "The cancellation windows, fees and modification rules are set out in the Cancellation Policy and General Booking Policies.",
                 ],
             },
             {
                 id: "refunds",
                 heading: "12. Refund policy",
                 paragraphs: [
-                    "Refunds are not issued automatically by the platform. Any refund is subject to the approved policy and manual review.",
+                    "Refunds are handled in accordance with the Cancellation Policy and General Booking Policies. Refunds are subject to review and are not issued automatically by the platform.",
                 ],
             },
             {
@@ -326,28 +322,28 @@ export const legalDocuments: Record<string, LegalDocument> = {
                 id: "liability",
                 heading: "19. Liability limitations",
                 paragraphs: [
-                    "Liability terms have not been approved and are not stated here.",
+                    "Restful Retreat Kusa will not be held liable for injury, loss, or damage caused by failure to follow house rules or instructions from staff.",
                 ],
             },
             {
                 id: "indemnity",
                 heading: "20. Indemnity",
                 paragraphs: [
-                    "Indemnity wording requires legal approval.",
+                    "You are responsible for losses, damage or costs arising from your breach of these Terms & Conditions or misuse of the platform, subject to applicable law.",
                 ],
             },
             {
                 id: "disputes",
                 heading: "21. Dispute resolution",
                 paragraphs: [
-                    "A dispute-resolution process, including any escalation steps and timeframes, must be approved before publication.",
+                    "Guests are encouraged to contact Restful Retreat management first so that booking, payment or accommodation concerns can be reviewed and resolved where possible.",
                 ],
             },
             {
                 id: "governing-law",
                 heading: "22. Governing law and jurisdiction",
                 paragraphs: [
-                    "The governing law and jurisdiction clause is not yet confirmed.",
+                    "These terms apply to the accommodation services operated by Restful Retreat Kusa in Kenya. Any legal matters will be handled in accordance with applicable Kenyan law.",
                 ],
             },
             {
@@ -366,12 +362,13 @@ export const legalDocuments: Record<string, LegalDocument> = {
             },
         ],
     },
+
     "cookie-policy": {
         slug: "cookie-policy",
         title: "Cookie Policy",
         summary:
             "What cookies this website uses, why they are needed and how you can control them.",
-        updated: "Draft — not yet approved",
+        updated: "28 November 2026",
         sections: [
             {
                 id: "what-are-cookies",
@@ -398,10 +395,10 @@ export const legalDocuments: Record<string, LegalDocument> = {
                 id: "session",
                 heading: "4. Authentication and session cookies",
                 bullets: [
-                    "Name: issued by the backend authentication service (to be confirmed).",
+                    "Name: SESSION.",
                     "Purpose: identifies your signed-in session between requests.",
-                    "Expected attributes: HTTP-only, Secure and SameSite in production.",
-                    "Duration: to be confirmed from the backend session configuration.",
+                    "Attributes: HTTP-only, Secure and SameSite=Lax in production.",
+                    "Duration: the session expires after the configured session inactivity period.",
                 ],
             },
             {
@@ -429,7 +426,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
                 id: "duration",
                 heading: "8. Cookie duration",
                 paragraphs: [
-                    "The lifetime of the session cookie will be stated here once confirmed from the backend configuration. It is removed when you sign out or when it expires.",
+                    "The authentication session cookie remains valid according to the configured session inactivity period. It is removed when you sign out or when the session expires.",
                 ],
             },
             {
@@ -438,7 +435,6 @@ export const legalDocuments: Record<string, LegalDocument> = {
                 paragraphs: [
                     "When you are redirected to the payment provider's checkout page, that provider may set its own cookies under its own policy. The Restful Retreat pages themselves do not set third-party cookies.",
                 ],
-
             },
             {
                 id: "consent",
@@ -464,32 +460,35 @@ export const legalDocuments: Record<string, LegalDocument> = {
             {
                 id: "contact",
                 heading: "13. Contact details",
-                paragraphs: ["Questions about cookies can be sent to j85337413@gmail.com."],
+                paragraphs: [
+                    "Questions about cookies can be sent to j85337413@gmail.com.",
+                ],
             },
         ],
     },
+
     "cancellation-policy": {
         slug: "cancellation-policy",
         title: "Cancellation Policy",
         summary:
-            "Structured draft of the cancellation, no-show and refund rules pending owner and legal approval.",
-        updated: "Draft — awaiting approved policy content",
+            "The cancellation, no-show and refund rules for Restful Retreat Kusa.",
+        updated: "28 November 2026",
         sections: [
             {
                 id: "status",
                 heading: "1. Policy status",
                 paragraphs: [
-                    "The business has not yet supplied approved cancellation and refund terms. This page is a structured draft so the approved wording can be inserted without redesigning the site.",
-                    "Until approved, cancellations are accepted at the reservation level but no refund commitment is made and no refund is processed automatically.",
+                    "This policy explains the cancellation and refund arrangements applicable to reservations at Restful Retreat Kusa.",
+                    "Cancellations are recorded against the reservation. Any applicable refund is reviewed and processed in accordance with the rules below.",
                 ],
             },
             {
                 id: "windows",
                 heading: "2. Cancellation windows",
                 bullets: [
-                    "Free cancellation period: to be confirmed.",
-                    "Partial-charge period: to be confirmed.",
-                    "Non-refundable period: to be confirmed.",
+                    "Cancellation 7 days or more before arrival: Full deposit refund minus transaction charges.",
+                    "Cancellation 3 to 6 days before arrival: 50% of deposit refunded.",
+                    "Cancellation less than 48 hours before arrival or no-show: Deposit is non-refundable.",
                 ],
             },
             {
@@ -497,6 +496,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
                 heading: "3. Guest cancellations",
                 paragraphs: [
                     "A guest can cancel an awaiting-payment or confirmed reservation from their account. The reservation status changes to cancelled immediately and any pending payment attempt is closed.",
+                    "The applicable refund, if any, is determined by the cancellation period and the approved refund rules.",
                 ],
             },
             {
@@ -504,37 +504,43 @@ export const legalDocuments: Record<string, LegalDocument> = {
                 heading: "4. Owner cancellations",
                 paragraphs: [
                     "Owners can cancel a reservation in the owner dashboard where the backend permits it. The guest is notified in-app.",
+                    "If Restful Retreat cancels due to unavoidable circumstances, a full refund or free rescheduling will be offered.",
                 ],
             },
             {
                 id: "no-show",
                 heading: "5. No-show rules",
-                paragraphs: ["No-show treatment is not yet defined."],
+                paragraphs: [
+                    "If a guest does not arrive for a confirmed reservation and has not arranged a cancellation or rescheduling with management, the deposit is non-refundable.",
+                ],
             },
             {
                 id: "refund-eligibility",
                 heading: "6. Refund eligibility",
                 paragraphs: [
-                    "Refunds are not automatic. Each cancelled paid reservation is reviewed against the approved policy before any refund is made.",
+                    "Refund eligibility is determined by the time of cancellation and the applicable cancellation window.",
+                    "Refunds are not automatic. Each cancelled paid reservation is reviewed against the applicable policy before any refund is made.",
                 ],
             },
             {
                 id: "refund-timelines",
                 heading: "7. Refund processing timelines",
-                paragraphs: ["Processing timeframes are not yet confirmed."],
+                paragraphs: [
+                    "Refund requests are reviewed by management. The processing time may depend on the payment method and the relevant payment provider.",
+                ],
             },
             {
                 id: "provider-fees",
                 heading: "8. Payment-provider fees",
                 paragraphs: [
-                    "Payment providers may retain transaction fees on refunds. The treatment of those fees is not yet approved.",
+                    "Transaction charges may be deducted from the refundable amount where applicable.",
                 ],
             },
             {
                 id: "exceptional",
                 heading: "9. Exceptional circumstances",
                 paragraphs: [
-                    "Provision for illness, bereavement, travel disruption or unsafe conditions is not yet defined.",
+                    "If Restful Retreat cancels a reservation due to unavoidable circumstances, the guest will be offered a full refund or free rescheduling, subject to availability.",
                 ],
             },
             {
@@ -552,7 +558,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
         title: "General Booking Policies",
         summary:
             "Booking, deposit, check-in, cancellation, rescheduling, guest conduct and safety policies for Restful Retreat Kusa.",
-        updated: "19 November 2026 — supplied by Restful Retreat Kusa management",
+        updated: "28 November 2026",
         sections: [
             {
                 id: "booking-reservation",
@@ -664,7 +670,6 @@ export const legalDocuments: Record<string, LegalDocument> = {
             },
         ],
     },
-
 };
 
 export const legalSlugs = Object.keys(legalDocuments);
