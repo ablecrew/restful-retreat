@@ -1,0 +1,114 @@
+
+spring:
+  session:
+    jdbc:
+      initialize-schema: never
+      table-name: SPRING_SESSION
+
+  application:
+    name: restful-retreat-api
+
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+
+server:
+  port: 8080
+  address: 0.0.0.0
+  error:
+    include-message: always
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        name: SESSION
+        http-only: true
+        secure: ${SESSION_COOKIE_SECURE:false}
+        same-site: lax
+
+app:
+  assistant:
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-3.6-flash}
+
+  storage:
+    supabase-url: ${SUPABASE_URL:}
+    service-role-key: ${SUPABASE_SERVICE_ROLE_KEY:}
+    bucket: ${SUPABASE_STORAGE_BUCKET:property-images}
+
+  frontend:
+    base-url: ${FRONTEND_BASE_URL:http://localhost:3000}
+
+  auth:
+    email-verification-token-ttl: PT24H
+    password-reset-token-ttl: PT30M
+    email-payload-encryption-key: ${AUTH_EMAIL_ENCRYPTION_KEY:}
+
+  payments:
+    mpesa:
+      base-url: ${MPESA_BASE_URL:https://sandbox.safaricom.co.ke}
+      consumer-key: ${MPESA_CONSUMER_KEY:}
+      consumer-secret: ${MPESA_CONSUMER_SECRET:}
+      shortcode: ${MPESA_SHORTCODE:}
+      passkey: ${MPESA_PASSKEY:}
+      callback-url: ${MPESA_CALLBACK_URL:}
+      transaction-type: ${MPESA_TRANSACTION_TYPE:CustomerPayBillOnline}
+
+    paystack:
+      base-url: ${PAYSTACK_BASE_URL:https://api.paystack.co}
+      secret-key: ${PAYSTACK_SECRET_KEY:}
+      callback-url: ${PAYSTACK_CALLBACK_URL:}
+
+notifications:
+  admin:
+    email: ${NOTIFICATIONS_ADMIN_EMAIL:}
+    phone: ${NOTIFICATIONS_ADMIN_PHONE:}
+
+  email:
+    from: ${NOTIFICATIONS_EMAIL_FROM:}
+
+  worker:
+    email-delay-ms: 15000
+    recovery-delay-ms: 60000
+
+  test-email:
+    enabled: false
+
+logging:
+  level:
+    org.springframework.security: TRACE
+    org.springframework.security.web.csrf: TRACE

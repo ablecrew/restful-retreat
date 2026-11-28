@@ -1,0 +1,3 @@
+app:
+  auth:
+    email-payload-encryption-key: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
