@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
-  images: { remotePatterns: imageRemotePatterns() },
+  images: { remotePatterns: imageRemotePatterns(),
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

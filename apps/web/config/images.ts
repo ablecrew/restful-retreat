@@ -10,7 +10,11 @@
  */
 
 /** Hostname patterns, using Next's wildcard syntax ("*." one label, "**." any depth). */
-export const DEFAULT_IMAGE_HOSTS = ["**.supabase.co", "**.supabase.in"] as const;
+export const DEFAULT_IMAGE_HOSTS = [
+    "**.supabase.co",
+    "**.supabase.in",
+    "images.pexels.com",
+] as const;
 
 export function configuredImageHosts(
     extra: string | undefined = process.env.NEXT_PUBLIC_IMAGE_HOSTS,
