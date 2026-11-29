@@ -61,11 +61,11 @@ export const legalLinks = [
 
 /** Brand photography — local files in /public/images (see CREDITS.md there). */
 export const heroImages = {
-    main: "/images/hero-living-room.jpg",
-    about: "/images/about-living-space.jpg",
-    location: "/images/location-kusa.jpg",
-    detail: "/images/detail-kitchen.jpg",
-    arrival: "/images/arrival-garden.jpg",
+    main: "https://images.pexels.com/photos/8082227/pexels-photo-8082227.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=2000&h=1400",
+    about: "https://images.pexels.com/photos/8089172/pexels-photo-8089172.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=1200",
+    location: "https://images.pexels.com/photos/30255159/pexels-photo-30255159.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=1200",
+    detail: "https://images.pexels.com/photos/8146212/pexels-photo-8146212.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=1200",
+    arrival: "https://images.pexels.com/photos/29928529/pexels-photo-29928529.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=1200",
 } as const;
 
 export const apiBaseUrl =
