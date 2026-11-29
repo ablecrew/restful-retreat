@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { DM_Serif_Display, Manrope } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { ToastProvider } from "@/components/ui/toast";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
 const dmSerif = DM_Serif_Display({
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             Skip to content
         </a>
         <ToastProvider>{children}</ToastProvider>
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID!} />
         </body>
         </html>
     );
