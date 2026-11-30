@@ -19,7 +19,7 @@ export function DashboardNav({ items, label }: { items: NavItem[]; label: string
         <nav
             aria-label={label}
             className={cx(
-                "sticky top-0 z-30 self-start rounded-2xl border border-sand bg-white p-2 shadow-sm lg:top-6 lg:flex lg:flex-col lg:overflow-visible lg:shadow-none",
+                "sticky top-0 z-50 self-start rounded-2xl border border-sand bg-white p-2 shadow-md lg:top-4 lg:flex lg:flex-col lg:overflow-visible lg:shadow-none",
                 label.toLowerCase() === "administration"
                     ? "grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1"
                     : "flex gap-1 overflow-x-auto lg:overflow-visible",
