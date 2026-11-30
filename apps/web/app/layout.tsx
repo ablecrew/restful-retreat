@@ -26,6 +26,12 @@ export const metadata: Metadata = {
         template: `%s · ${siteConfig.name}`,
     },
     description: siteConfig.description,
+
+    icons: {
+        icon: "/icon.svg?v=3",
+        shortcut: "/icon.svg?v=3",
+    },
+
     openGraph: {
         url: siteConfig.url,
         siteName: siteConfig.name,

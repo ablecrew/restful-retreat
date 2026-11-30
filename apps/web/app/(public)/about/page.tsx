@@ -59,6 +59,75 @@ export default function AboutPage() {
                 </div>
             </div>
 
+
+            <section className="mt-16 grid items-center gap-8 rounded-3xl border border-sand bg-white p-5 shadow-sm sm:p-8 lg:grid-cols-[0.85fr_1.15fr]">
+                <div className="relative mx-auto w-full max-w-sm">
+                    <div className="absolute -inset-2 rounded-3xl border border-antique/40" />
+
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-sand">
+                        <Image
+                            src="/images/james-juma-ombago.jpeg"
+                            alt="James Juma Ombago, Founder and CEO of Restful Retreat Kusa"
+                            fill
+                            sizes="(min-width: 1024px) 40vw, 100vw"
+                            className="object-cover"
+                        />
+                    </div>
+
+                    <div className="relative -mt-7 mx-4 rounded-xl border border-sand bg-white p-4 shadow-lg">
+                        <h3 className="text-lg font-semibold text-forest">
+                            James Juma Ombago
+                        </h3>
+                        <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-antique">
+                            Founder & CEO
+                        </p>
+                    </div>
+                </div>
+
+                <div className="space-y-5">
+                    <div>
+                        <p className="eyebrow">Leadership & vision</p>
+                        <h2 className="mt-3 text-3xl leading-tight sm:text-4xl">
+                            Meet the Founder
+                        </h2>
+                    </div>
+
+                    <div className="space-y-4 text-sm leading-relaxed text-charcoal/70 sm:text-base">
+                        <p>
+                            James Juma Ombago is a hospitality entrepreneur and the
+                            Founder and Chief Executive Officer of Restful Retreat Kusa,
+                            located 300 metres off the Katito - Kendu Bay road.
+                        </p>
+
+                        <p>
+                            Under his leadership, Restful Retreat Kusa has grown into a
+                            preferred destination for travelers, families, corporates
+                            and local communities seeking comfort and tranquility.
+                            The retreat offers fully furnished AirBnBs, a restaurant
+                            serving quality meals, and versatile outdoor and indoor
+                            spaces for meetings, conferences, birthdays, weddings
+                            and other social events.
+                        </p>
+
+                        <p>
+                            Driven by a passion for hospitality and community
+                            development, James is committed to creating a welcoming
+                            environment where guests can rest, recharge and create
+                            memorable experiences. His hands-on leadership style
+                            focuses on excellent customer service, cleanliness,
+                            affordability and a true home-away-from-home feeling.
+                        </p>
+
+                        <p>
+                            James continues to expand Restful Retreat Kusa as a hub
+                            for relaxation, business and celebration in the
+                            Katito - Kendu Bay region.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+
             <section className="mt-14 grid gap-6 sm:grid-cols-3">
                 {[
                     { title: "Quiet by design", copy: "A setting away from the road, with gardens and space between rooms." },
