@@ -24,13 +24,13 @@ async function AdminOverviewContent() {
     const { users, properties, bookings, payments, revenue } = result.data;
 
     return (
-        <div className="space-y-8">
+        <div className="min-w-0 space-y-8">
             <section aria-labelledby="users-heading">
                 <div className="mb-3 flex items-center justify-between">
                     <h2 id="users-heading" className="text-xl">Users</h2>
                     <SectionLink href="/admin/users">Manage users</SectionLink>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     <StatCard label="Total users" value={fmt(users.total)} meta={users.active !== null ? `${fmt(users.active)} active` : "Active count not reported"} accent />
                     <StatCard label="Verified" value={fmt(users.verified)} meta={users.unverified !== null ? `${fmt(users.unverified)} unverified` : "Email verification"} />
                     <StatCard label="Owners · Admins" value={`${fmt(users.owners)} · ${fmt(users.admins)}`} meta="Role holders" />
@@ -43,7 +43,7 @@ async function AdminOverviewContent() {
                     <SectionLink href="/admin/payments">View payments</SectionLink>
                 </div>
                 {revenue.length ? (
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {revenue.map((entry) => (
                             <StatCard key={entry.currency} label={entry.currency} value={formatCurrency(entry.amount, entry.currency)} meta="Verified successful payments" />
                         ))}
@@ -60,7 +60,7 @@ async function AdminOverviewContent() {
                     <h2 id="status-heading" className="text-xl">By status</h2>
                     <SectionLink href="/admin/properties">Manage properties</SectionLink>
                 </div>
-                <div className="grid gap-4 lg:grid-cols-3">
+                <div className="grid min-w-0 gap-4 lg:grid-cols-3">
                     <StatusBreakdown title="Properties" total={properties.total} items={properties.byStatus} />
                     <StatusBreakdown title="Bookings" total={bookings.total} items={bookings.byStatus} />
                     <StatusBreakdown title="Payments" total={payments.total} items={payments.byStatus} />

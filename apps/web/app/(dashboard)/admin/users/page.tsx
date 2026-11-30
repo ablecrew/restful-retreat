@@ -46,7 +46,7 @@ async function AdminUsersContent({
     }
 
     return (
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
             <form
                 method="get"
                 action="/admin/users"
@@ -57,7 +57,7 @@ async function AdminUsersContent({
                     Search users
                 </label>
 
-                <div className="relative min-w-60 flex-1">
+                <div className="relative min-w-0 w-full flex-1 sm:min-w-60">
                     <Search
                         className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-antique"
                         aria-hidden="true"
@@ -98,7 +98,7 @@ async function AdminUsersContent({
                 />
             ) : (
                 <>
-                    <div className="overflow-x-auto rounded-2xl border border-sand bg-white">
+                    <div className="max-w-full min-w-0 overflow-x-auto overscroll-x-contain rounded-2xl border border-sand bg-white [scrollbar-width:thin]" role="region" aria-label="Users table. Scroll horizontally to view all columns and actions." tabIndex={0}>
                         <table className="w-full min-w-[48rem] text-left text-sm">
                             <thead className="bg-ivory text-[0.65rem] uppercase tracking-[0.14em] text-charcoal/50">
                             <tr>
@@ -117,7 +117,7 @@ async function AdminUsersContent({
                                 <th scope="col" className="px-4 py-3">
                                     Joined
                                 </th>
-                                <th scope="col" className="px-4 py-3">
+                                <th scope="col" className="sticky right-0 bg-ivory px-4 py-3 text-right">
                                     <span className="sr-only">Actions</span>
                                 </th>
                             </tr>
@@ -203,8 +203,8 @@ async function AdminUsersContent({
                                                 : "—"}
                                         </td>
 
-                                        <td className="px-4 py-3 text-right">
-                                            <div className="flex items-center justify-end gap-2">
+                                        <td className="sticky right-0 bg-white px-4 py-3 text-right">
+                                            <div className="flex min-w-max items-center justify-end gap-2">
                                                 <UserStatusToggle
                                                     userId={user.id}
                                                     active={user.active}

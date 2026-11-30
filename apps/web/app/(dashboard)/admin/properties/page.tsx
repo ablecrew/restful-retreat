@@ -29,18 +29,18 @@ async function AdminPropertiesContent({ searchParams }: { searchParams: SearchPa
     const { items, totalPages, total } = result.data;
 
     return (
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
             <p className="text-sm text-charcoal/60">
                 Publish, unpublish (back to draft), suspend or archive any listing. Every change is validated by the backend.
             </p>
             {items.length === 0 ? (
                 <EmptyState title="No properties yet" description="Listings created by owners will appear here." />
             ) : (
-                <ul className="space-y-3">
+                <ul className="min-w-0 space-y-3">
                     {items.map((property) => {
                         const meta = propertyStatusMeta(property.status);
                         return (
-                            <li key={property.id} className="rounded-2xl border border-sand bg-white">
+                            <li key={property.id} className="min-w-0 overflow-hidden rounded-2xl border border-sand bg-white">
                                 <div className="flex flex-wrap items-start justify-between gap-3 p-4">
                                     <div className="min-w-0">
                                         <div className="flex flex-wrap items-center gap-2">
@@ -49,8 +49,8 @@ async function AdminPropertiesContent({ searchParams }: { searchParams: SearchPa
                                                 <span className="text-[0.68rem] text-charcoal/50">from {formatCurrency(property.fromPrice, property.currency)}</span>
                                             ) : null}
                                         </div>
-                                        <h3 className="mt-1.5 text-lg">{property.name}</h3>
-                                        <p className="text-xs text-charcoal/55">
+                                        <h3 className="mt-1.5 break-words text-lg">{property.name}</h3>
+                                        <p className="break-words text-xs text-charcoal/55">
                                             {property.location}
                                             {property.ownerName || property.ownerEmail ? ` · ${[property.ownerName, property.ownerEmail].filter(Boolean).join(" · ")}` : ""}
                                         </p>

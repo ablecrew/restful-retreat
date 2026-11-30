@@ -22,7 +22,7 @@ async function AdminNotificationsContent({ searchParams }: { searchParams: Searc
     const result = await load(serverData.adminNotifications({ page }));
 
     return (
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
             <AnnouncementForm />
             <section aria-labelledby="history-heading">
                 <h2 id="history-heading" className="text-xl">Delivery history</h2>
@@ -33,7 +33,7 @@ async function AdminNotificationsContent({ searchParams }: { searchParams: Searc
                         <EmptyState title="Nothing sent yet" description="Announcements and booking/payment notifications will be listed here once delivered." />
                     ) : (
                         <>
-                            <div className="overflow-x-auto rounded-2xl border border-sand bg-white">
+                            <div className="max-w-full min-w-0 overflow-x-auto overscroll-x-contain rounded-2xl border border-sand bg-white [scrollbar-width:thin]" role="region" aria-label="Notification delivery history. Scroll horizontally to view all columns." tabIndex={0}>
                                 <table className="w-full min-w-[56rem] text-left text-sm">
                                     <thead className="bg-ivory text-[0.65rem] uppercase tracking-[0.14em] text-charcoal/50">
                                     <tr>
@@ -47,10 +47,10 @@ async function AdminNotificationsContent({ searchParams }: { searchParams: Searc
                                     <tbody className="divide-y divide-sand/70">
                                     {result.data.items.map((notification) => (
                                         <tr key={notification.id || `${notification.title}-${notification.createdAt}`} className="align-top">
-                                            <td className="max-w-md px-4 py-3">
-                                                <p className="font-medium text-forest">{notification.title || "—"}</p>
-                                                <p className="mt-0.5 line-clamp-2 text-xs text-charcoal/60">{notification.message}</p>
-                                                {notification.failureReason ? <p className="mt-1 text-xs text-danger">{notification.failureReason}</p> : null}
+                                            <td className="max-w-md break-words [overflow-wrap:anywhere] px-4 py-3">
+                                                <p className="break-words font-medium text-forest">{notification.title || "—"}</p>
+                                                <p className="mt-0.5 line-clamp-2 break-words [overflow-wrap:anywhere] text-xs text-charcoal/60">{notification.message}</p>
+                                                {notification.failureReason ? <p className="mt-1 break-words [overflow-wrap:anywhere] text-xs text-danger">{notification.failureReason}</p> : null}
                                             </td>
                                             <td className="px-4 py-3 text-xs text-charcoal/70">
                                                 {notification.audience ? humanizeStatus(notification.audience) : null}

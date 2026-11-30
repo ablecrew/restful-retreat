@@ -75,9 +75,9 @@ export function DashboardShell({
                 </div>
             </header>
 
-            <div className="container-page py-8 lg:py-10">
-                <div className="grid gap-8 lg:grid-cols-[15rem_1fr]">
-                    <div>
+            <div className="container-page min-w-0 py-6 sm:py-8 lg:py-10">
+                <div className="grid min-w-0 gap-5 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
+                    <div className="min-w-0">
                         <DashboardNav items={nav} label={eyebrow} />
                         <div className="mt-4 hidden rounded-2xl border border-sand bg-white p-4 lg:block">
                             <p className="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-antique">
@@ -91,10 +91,10 @@ export function DashboardShell({
                         </div>
                     </div>
                     <div className="min-w-0">
-                        <div className="mb-6">
-                            <h1 className="text-3xl sm:text-[2.15rem]">{title}</h1>
+                        <div className="mb-6 min-w-0">
+                            <h1 className="break-words text-2xl sm:text-[2.15rem]">{title}</h1>
                             {description ? (
-                                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-charcoal/65">
+                                <p className="mt-2 max-w-2xl break-words text-sm leading-relaxed text-charcoal/65">
                                     {description}
                                 </p>
                             ) : null}

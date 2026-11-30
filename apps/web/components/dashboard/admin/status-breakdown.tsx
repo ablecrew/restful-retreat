@@ -14,7 +14,7 @@ export function StatusBreakdown({ title, total, items }: { title: string; total:
     const sum = items.reduce((acc, item) => acc + item.count, 0);
     return (
         <section className="rounded-2xl border border-sand bg-white p-5" aria-label={title}>
-            <div className="flex items-baseline justify-between gap-3">
+            <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-3">
                 <h3 className="text-lg">{title}</h3>
                 <span className="font-serif text-2xl text-forest">{total ?? "—"}</span>
             </div>
@@ -24,7 +24,7 @@ export function StatusBreakdown({ title, total, items }: { title: string; total:
                         const share = sum > 0 ? Math.round((item.count / sum) * 100) : 0;
                         return (
                             <li key={item.status}>
-                                <div className="flex justify-between text-xs">
+                                <div className="flex min-w-0 flex-wrap justify-between gap-1 text-xs">
                                     <span className="font-medium text-forest">{humanizeStatus(item.status)}</span>
                                     <span className="text-charcoal/60">
                     {item.count} <span className="text-charcoal/40">· {share}%</span>

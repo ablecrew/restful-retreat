@@ -18,7 +18,7 @@ async function AdminAmenitiesContent() {
     }
     const amenities = amenitiesResult.data;
     return (
-        <div>
+        <div className="min-w-0">
             <h2 className="text-xl">Amenity catalogue</h2>
             <p className="mt-1 text-sm text-charcoal/60">
                 ADMIN-only management. Deleting an amenity removes it from all property and room assignments.

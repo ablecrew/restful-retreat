@@ -43,8 +43,8 @@ export function AmenityManager({ amenities }: { amenities: Amenity[] }) {
     };
 
     return (
-        <div className="space-y-6">
-            <form onSubmit={submit} className="rounded-2xl border border-sand bg-white p-5" noValidate>
+        <div className="min-w-0 space-y-6">
+            <form onSubmit={submit} className="min-w-0 rounded-2xl border border-sand bg-white p-4 sm:p-5" noValidate>
                 <h2 className="text-lg">Add an amenity</h2>
                 <p className="mt-1 text-xs text-charcoal/55">
                     Amenities created here become available to every owner for property and room assignment.
@@ -54,7 +54,7 @@ export function AmenityManager({ amenities }: { amenities: Amenity[] }) {
                         <Alert tone="danger" title="Not created">{error}</Alert>
                     </div>
                 ) : null}
-                <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                <div className="mt-4 grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <Field label="Name" htmlFor="amenity-name" error={errors.name} required>
                         <Input
                             id="amenity-name"
@@ -88,9 +88,9 @@ export function AmenityManager({ amenities }: { amenities: Amenity[] }) {
 
             <div>
                 <h2 className="text-lg">Catalogue ({amenities.length})</h2>
-                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                <ul className="mt-3 grid min-w-0 gap-2 sm:grid-cols-2">
                     {amenities.map((amenity) => (
-                        <li key={amenity.id} className="flex items-center justify-between gap-3 rounded-xl border border-sand bg-white px-4 py-2.5">
+                        <li key={amenity.id} className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-xl border border-sand bg-white px-4 py-2.5">
                             <div>
                                 <p className="text-sm font-medium text-forest">{amenity.name}</p>
                                 <p className="text-[0.65rem] uppercase tracking-[0.12em] text-charcoal/45">{amenity.category}</p>

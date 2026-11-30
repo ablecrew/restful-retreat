@@ -20,7 +20,7 @@ async function KnowledgeContent({ searchParams }: { searchParams: SearchParams }
     const result = await load(serverData.adminKnowledge({ page }));
 
     return (
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
             <KnowledgeForm />
             <section aria-labelledby="kb-heading">
                 <h2 id="kb-heading" className="text-xl">Knowledge base</h2>

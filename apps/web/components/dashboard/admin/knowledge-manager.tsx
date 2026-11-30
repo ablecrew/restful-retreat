@@ -74,7 +74,7 @@ export function KnowledgeForm() {
                     {extra.length ? <ul className="mt-1 list-disc pl-4">{extra.map((line) => <li key={line}>{line}</li>)}</ul> : null}
                 </Alert>
             ) : null}
-            <div className="grid gap-4 sm:grid-cols-[1fr_14rem]">
+            <div className="grid min-w-0 gap-4 sm:grid-cols-[minmax(0,1fr)_14rem]">
                 <Field label="Title or question" htmlFor="kb-title" error={errors.title} required>
                     <Input id="kb-title" value={values.title} maxLength={200} placeholder="How do I book an entire property?"
                            onChange={(event) => setValues({ ...values, title: event.target.value })} invalid={Boolean(errors.title)} />
@@ -135,7 +135,7 @@ export function KnowledgeList({ entries }: { entries: KnowledgeEntry[] }) {
                         <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 px-4 py-3">
               <span className="min-w-0">
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-semibold text-forest">{entry.title || "Untitled entry"}</span>
+                  <span className="break-words text-sm font-semibold text-forest">{entry.title || "Untitled entry"}</span>
                     {entry.category ? <Badge tone="accent">{entry.category}</Badge> : null}
                 </span>
                 <span className="mt-0.5 block text-[0.68rem] text-charcoal/45">
@@ -146,7 +146,7 @@ export function KnowledgeList({ entries }: { entries: KnowledgeEntry[] }) {
                             <span className="hidden text-xs font-semibold text-antique group-open:inline">Hide</span>
                         </summary>
                         <div className="border-t border-sand/70 px-4 py-3">
-                            <p className="whitespace-pre-wrap text-sm leading-relaxed text-charcoal/75">{entry.content}</p>
+                            <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-sm leading-relaxed text-charcoal/75">{entry.content}</p>
                             <div className="mt-3">
                                 {confirming === entry.id ? (
                                     <span className="inline-flex flex-wrap items-center gap-2">

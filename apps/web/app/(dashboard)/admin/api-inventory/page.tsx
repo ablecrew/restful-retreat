@@ -152,10 +152,10 @@ const tone = (contract: Contract) =>
 export default function ApiInventoryPage() {
     const total = groups.reduce((sum, group) => sum + group.rows.length, 0);
     return (
-        <div className="container-page py-12 sm:py-16">
-            <div className="max-w-3xl">
+        <div className="min-w-0 space-y-2">
+            <div className="max-w-3xl min-w-0">
                 <p className="eyebrow">Engineering reference</p>
-                <h1 className="mt-3 text-4xl">API integration inventory</h1>
+                <h1 className="mt-3 break-words text-2xl sm:text-4xl">API integration inventory</h1>
                 <p className="mt-4 text-sm leading-relaxed text-charcoal/65">
                     {total} endpoint entries mapped from the available Spring Boot source and integration patches.
                     Only the API connects to Supabase; the website calls these paths through its same-origin proxy.
@@ -176,7 +176,7 @@ export default function ApiInventoryPage() {
             {groups.map((group) => (
                 <section key={group.controller} className="mt-8">
                     <h2 className="text-xl">{group.controller}</h2>
-                    <div className="mt-3 overflow-x-auto rounded-2xl border border-sand bg-white">
+                    <div className="mt-3 max-w-full min-w-0 overflow-x-auto overscroll-x-contain rounded-2xl border border-sand bg-white [scrollbar-width:thin]">
                         <table className="w-full min-w-[52rem] text-left text-sm">
                             <thead className="bg-ivory text-[0.62rem] uppercase tracking-[0.14em] text-charcoal/50">
                             <tr>
@@ -191,7 +191,7 @@ export default function ApiInventoryPage() {
                             {group.rows.map((row) => (
                                 <tr key={`${row.method} ${row.path}`} className="align-top">
                                     <td className="px-3 py-2.5 font-mono text-[0.7rem] text-antique">{row.method}</td>
-                                    <td className="px-3 py-2.5 font-mono text-[0.7rem] text-forest">{row.path}</td>
+                                    <td className="max-w-[22rem] break-all px-3 py-2.5 font-mono text-[0.7rem] text-forest">{row.path}</td>
                                     <td className="px-3 py-2.5 text-[0.7rem] text-charcoal/60">{row.auth}</td>
                                     <td className="px-3 py-2.5 text-[0.7rem] text-charcoal/60">{row.screen}</td>
                                     <td className="px-3 py-2.5"><Badge tone={tone(row.contract)}>{row.contract}</Badge></td>

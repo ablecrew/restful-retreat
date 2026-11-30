@@ -18,7 +18,12 @@ export function DashboardNav({ items, label }: { items: NavItem[]; label: string
     return (
         <nav
             aria-label={label}
-            className="flex gap-1 overflow-x-auto rounded-2xl border border-sand bg-white p-2 lg:sticky lg:top-6 lg:flex-col lg:overflow-visible"
+            className={cx(
+                "rounded-2xl border border-sand bg-white p-2 lg:sticky lg:top-6 lg:flex lg:flex-col lg:overflow-visible",
+                label.toLowerCase() === "administration"
+                    ? "grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1"
+                    : "flex gap-1 overflow-x-auto lg:overflow-visible",
+            )}
         >
             <Suspense fallback={<NavLinks items={items} active={null} />}>
                 <ActiveNavLinks items={items} />
@@ -35,7 +40,7 @@ function ActiveNavLinks({ items }: { items: NavItem[] }) {
 function NavLinks({ items, active }: { items: NavItem[]; active: string | null }) {
     const activeRef = useRef<HTMLAnchorElement>(null);
 
-    // On narrow screens the tabs scroll horizontally: keep the current one in view.
+    // Keep the active item visible when navigating between dashboard sections.
     useEffect(() => {
         activeRef.current?.scrollIntoView({ block: "nearest", inline: "center" });
     }, [active]);
@@ -51,7 +56,8 @@ function NavLinks({ items, active }: { items: NavItem[]; active: string | null }
                         href={item.href}
                         aria-current={current ? "page" : undefined}
                         className={cx(
-                            "relative shrink-0 rounded-xl px-3 py-2 text-sm font-medium transition",
+                            "relative min-w-0 rounded-xl px-3 py-2 text-left text-sm font-medium leading-snug transition [overflow-wrap:anywhere]",
+                            "shrink-0",
                             current
                                 ? "bg-forest text-champagne shadow-soft lg:pl-4 lg:before:absolute lg:before:inset-y-2 lg:before:left-1.5 lg:before:w-1 lg:before:rounded-full lg:before:bg-honey"
                                 : "text-forest/70 hover:bg-ivory hover:text-forest",

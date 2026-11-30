@@ -23,14 +23,14 @@ async function AdminPaymentsContent({ searchParams }: { searchParams: SearchPara
     const { items, totalPages, total } = result.data;
 
     return (
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
             <p className="text-sm text-charcoal/60">
                 Read-only. Payment status is set by the providers and the backend&apos;s verification and reconciliation; it can&apos;t be changed here.
             </p>
             {items.length === 0 ? (
                 <EmptyState title="No payment transactions yet" description="Payments started by guests will appear here." />
             ) : (
-                <div className="overflow-x-auto rounded-2xl border border-sand bg-white">
+                <div className="max-w-full min-w-0 overflow-x-auto overscroll-x-contain rounded-2xl border border-sand bg-white [scrollbar-width:thin]" role="region" aria-label="Payment transactions table. Scroll horizontally to view all columns." tabIndex={0}>
                     <table className="w-full min-w-[60rem] text-left text-sm">
                         <thead className="bg-ivory text-[0.65rem] uppercase tracking-[0.14em] text-charcoal/50">
                         <tr>
@@ -49,7 +49,7 @@ async function AdminPaymentsContent({ searchParams }: { searchParams: SearchPara
                                     <p className="font-mono text-xs text-forest">{payment.reference || "—"}</p>
                                     {payment.createdAt ? <p className="text-[0.65rem] text-charcoal/45">{formatDateTime(payment.createdAt)}</p> : null}
                                 </td>
-                                <td className="px-4 py-3 font-mono text-xs text-charcoal/70">{payment.bookingReference || payment.bookingId || "—"}</td>
+                                <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-charcoal/70">{payment.bookingReference || payment.bookingId || "—"}</td>
                                 <td className="px-4 py-3 text-xs text-charcoal/70">
                                     {humanizeStatus(payment.provider)}
                                     {payment.method ? <span className="text-charcoal/45"> · {humanizeStatus(payment.method)}</span> : null}

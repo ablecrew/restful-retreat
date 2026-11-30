@@ -66,10 +66,10 @@ export function AnnouncementForm() {
     };
 
     return (
-        <form onSubmit={review} className="space-y-4 rounded-2xl border border-sand bg-white p-5" noValidate>
+        <form onSubmit={review} className="min-w-0 space-y-4 rounded-2xl border border-sand bg-white p-4 sm:p-5" noValidate>
             <h2 className="text-lg">New announcement</h2>
             {formError ? <Alert tone="danger" title="Not sent">{formError}</Alert> : null}
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid min-w-0 gap-4 sm:grid-cols-2">
                 <Field label="Audience" htmlFor="announcement-audience" error={errors.audience} required>
                     <Select
                         id="announcement-audience"
@@ -118,7 +118,7 @@ export function AnnouncementForm() {
                         Send <strong>“{values.title.trim()}”</strong> to <strong>{AUDIENCES[values.audience].toLowerCase()}</strong> via{" "}
                         <strong>{CHANNELS[values.channel].toLowerCase()}</strong>? This can&apos;t be undone.
                     </p>
-                    <div className="mt-3 flex gap-2">
+                    <div className="mt-3 flex flex-wrap gap-2">
                         <Button size="sm" variant="secondary" disabled={busy} onClick={send}>
                             {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Send className="h-3.5 w-3.5" aria-hidden="true" />}
                             {busy ? "Sending…" : "Send now"}
