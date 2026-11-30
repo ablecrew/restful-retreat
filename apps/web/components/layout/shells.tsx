@@ -76,7 +76,7 @@ export function DashboardShell({
             </header>
 
             <div className="container-page min-w-0 overflow-visible py-6 sm:py-8 lg:py-10">
-                <div className="grid min-w-0 gap-5 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
+                <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
                     <div className="min-w-0">
                         <DashboardNav items={nav} label={eyebrow} />
                         <div className="mt-4 hidden rounded-2xl border border-sand bg-white p-4 lg:block">
