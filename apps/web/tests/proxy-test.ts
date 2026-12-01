@@ -4,11 +4,25 @@ import {
     forwardResponseHeaders,
     proxyToBackend,
     stripCookieDomain,
+    timeoutFor,
 } from "@/lib/api/proxy";
 
 afterEach(() => {
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
+});
+
+
+describe("API proxy timeouts", () => {
+    it("uses the extended timeout for both assistant message endpoints", () => {
+        expect(timeoutFor(["assistant", "conversations", "conversation-1", "messages"], "POST")).toBe(110_000);
+        expect(timeoutFor(["assistant", "conversations", "conversation-1", "messages", "stream"], "POST")).toBe(110_000);
+    });
+
+    it("keeps the normal timeout for unrelated API requests", () => {
+        expect(timeoutFor(["assistant", "conversations"], "POST")).toBe(20_000);
+        expect(timeoutFor(["properties"], "GET")).toBe(20_000);
+    });
 });
 
 describe("Spring Boot proxy", () => {

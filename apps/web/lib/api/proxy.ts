@@ -120,26 +120,43 @@ export async function proxyToBackend(request: Request, path: string[]): Promise<
 
     const url = new URL(request.url);
     const method = request.method.toUpperCase();
+    const isAssistantStream = method === "POST"
+        && /^assistant\/conversations\/[^/]+\/messages\/stream$/.test(path.join("/"));
+    const controller = isAssistantStream ? new AbortController() : null;
+    let assistantHeaderTimer: ReturnType<typeof setTimeout> | undefined;
     const init: RequestInit = {
         method,
         headers: forwardRequestHeaders(request.headers, url),
         redirect: "manual",
         cache: "no-store",
-        signal: AbortSignal.timeout(timeoutFor(path, method)),
+        signal: controller?.signal ?? AbortSignal.timeout(timeoutFor(path, method)),
     };
     if (method !== "GET" && method !== "HEAD") {
         init.body = await request.arrayBuffer();
     }
 
+    if (controller) {
+        assistantHeaderTimer = setTimeout(
+            () => controller.abort(new DOMException("Assistant response headers timed out", "TimeoutError")),
+            timeoutFor(path, method),
+        );
+        // If the browser disconnects while waiting for the backend, cancel upstream too.
+        request.signal.addEventListener("abort", () => controller.abort(request.signal.reason), { once: true });
+    }
+
     try {
         const upstream = await fetch(buildBackendUrl(origin, path, url.search), init);
+        if (assistantHeaderTimer) clearTimeout(assistantHeaderTimer);
         return new Response(upstream.body, {
             status: upstream.status,
             statusText: upstream.statusText,
             headers: forwardResponseHeaders(upstream.headers),
         });
     } catch (error) {
-        const timedOut = error instanceof Error && error.name === "TimeoutError";
+        if (assistantHeaderTimer) clearTimeout(assistantHeaderTimer);
+        const timedOut = error instanceof Error
+            && (error.name === "TimeoutError" || error.name === "AbortError")
+            && !request.signal.aborted;
         return Response.json(
             {
                 status: timedOut ? 504 : 502,
