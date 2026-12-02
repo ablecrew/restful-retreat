@@ -23,6 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
 @Component
@@ -55,7 +56,7 @@ public class GeminiProvider {
             RestClient.Builder restClientBuilder,
             @Value("${app.assistant.gemini.api-key:}") String apiKey,
             @Value("${app.assistant.gemini.model:gemini-3.6-flash}") String model,
-            @Value("${app.assistant.gemini.max-output-tokens:8192}") int maxOutputTokens,
+            @Value("${app.assistant.gemini.max-output-tokens:1024}") int maxOutputTokens,
             @Value("${app.assistant.gemini.thinking-level:}") String thinkingLevel
     ) {
         this.restClient = restClientBuilder.build();
@@ -92,10 +93,23 @@ public class GeminiProvider {
         for (int attempt = 1; ; attempt++) {
 
             StringBuilder full = new StringBuilder();
+            long generationStartedAt = System.nanoTime();
+            int currentAttempt = attempt;
+            AtomicBoolean firstChunkLogged = new AtomicBoolean(false);
+            Consumer<String> timedOnChunk = chunk -> {
+                if (firstChunkLogged.compareAndSet(false, true)) {
+                    long firstChunkMs = (System.nanoTime() - generationStartedAt) / 1_000_000;
+                    log.info("Gemini first text chunk received after {} ms (model={}, attempt={})",
+                            firstChunkMs, model, currentAttempt);
+                }
+                onChunk.accept(chunk);
+            };
 
             try {
 
-                streamOnce(requestBody, full, onChunk);
+                log.info("Starting Gemini stream (model={}, attempt={}, maxOutputTokens={})",
+                        model, attempt, maxOutputTokens);
+                streamOnce(requestBody, full, timedOnChunk);
 
                 if (full.length() == 0) {
                     throw new ResponseStatusException(
@@ -104,6 +118,9 @@ public class GeminiProvider {
                     );
                 }
 
+                long totalMs = (System.nanoTime() - generationStartedAt) / 1_000_000;
+                log.info("Gemini stream completed in {} ms (model={}, attempt={}, responseChars={})",
+                        totalMs, model, attempt, full.length());
                 return full.toString().trim();
 
             } catch (UpstreamStatusException exception) {

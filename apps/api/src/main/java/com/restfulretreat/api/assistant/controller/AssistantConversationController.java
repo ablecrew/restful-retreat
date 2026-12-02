@@ -99,6 +99,15 @@ public class AssistantConversationController {
 
         SseEmitter emitter = new SseEmitter(STREAM_TIMEOUT_MS);
 
+        // Commit the SSE response immediately so the frontend proxy receives
+        // response headers before database preparation or Gemini generation.
+        try {
+            sendEvent(emitter, "connected", Map.of("ok", true));
+        } catch (UncheckedIOException exception) {
+            emitter.complete();
+            return emitter;
+        }
+
         streamExecutor.execute(() -> {
             try {
 

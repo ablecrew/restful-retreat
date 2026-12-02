@@ -2,7 +2,7 @@ package com.restfulretreat.api.assistant.service;
 
 import com.restfulretreat.api.assistant.dto.*;
 import com.restfulretreat.api.assistant.entity.*;
-import com.restfulretreat.api.assistant.provider.GeminiProvider;
+import com.restfulretreat.api.assistant.provider.GroqProvider;
 import com.restfulretreat.api.assistant.repository.*;
 import com.restfulretreat.api.users.entity.AppUser;
 import com.restfulretreat.api.users.repository.AppUserRepository;
@@ -25,7 +25,7 @@ public class AssistantService {
     private final AssistantMessageRepository messages;
     private final AssistantKnowledgeEntryRepository knowledge;
     private final AppUserRepository users;
-    private final GeminiProvider provider;
+    private final GroqProvider provider;
     private final TransactionTemplate tx;
 
     public AssistantService(
@@ -33,7 +33,7 @@ public class AssistantService {
             AssistantMessageRepository messages,
             AssistantKnowledgeEntryRepository knowledge,
             AppUserRepository users,
-            GeminiProvider provider,
+            GroqProvider provider,
             PlatformTransactionManager transactionManager
     ) {
         this.conversations = conversations;
@@ -182,7 +182,7 @@ public class AssistantService {
         return false;
     }
 
-    /** Saves the user message and builds what Gemini needs. Run inside a transaction. */
+    /** Saves the user message and builds what the assistant provider needs. Run inside a transaction. */
     private PreparedMessage prepare(
             String email,
             UUID conversationId,
