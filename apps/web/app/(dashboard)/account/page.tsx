@@ -98,11 +98,11 @@ async function AccountOverviewContent() {
                                     <Badge tone={paymentStatusMeta(nextStay.paymentStatus).tone}>
                                         {paymentStatusMeta(nextStay.paymentStatus).label}
                                     </Badge>
-                                    <span className="font-mono text-[0.68rem] text-charcoal/50">
+                                    <span className="break-all font-mono text-[0.68rem] text-charcoal/50">
                     {nextStay.reference}
                   </span>
                                 </div>
-                                <h3 className="mt-2 text-xl">{nextStay.propertyName}</h3>
+                                <h3 className="mt-2 break-words text-xl">{nextStay.propertyName}</h3>
                                 <p className="mt-1 flex items-center gap-1.5 text-xs text-charcoal/60">
                                     <CalendarDays className="h-3.5 w-3.5 text-antique" aria-hidden="true" />
                                     {formatRange(nextStay.checkIn, nextStay.checkOut)} · {nextStay.nights}{" "}

@@ -53,15 +53,15 @@ export function DashboardShell({
     return (
         <div className="min-h-screen bg-ivory">
             <header className="border-b border-sand bg-white">
-                <div className="container-page flex h-[4.5rem] items-center justify-between gap-4">
-                    <div className="flex items-center gap-5">
-                        <Logo />
+                <div className="container-page flex min-h-[4.5rem] flex-wrap items-center justify-between gap-2 py-2 sm:h-[4.5rem] sm:flex-nowrap sm:py-0">
+                    <div className="flex min-w-0 items-center gap-2 sm:gap-5">
+                        <Logo className="max-w-[9rem] overflow-hidden sm:max-w-none" />
                         <span className="hidden h-6 w-px bg-sand sm:block" />
                         <span className="hidden text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-antique sm:block">
               {eyebrow}
             </span>
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex shrink-0 items-center gap-2 sm:gap-3">
                         <Link
                             href="/"
                             className="hidden items-center gap-1.5 text-xs font-semibold text-forest/65 hover:text-forest sm:flex"
@@ -90,7 +90,7 @@ export function DashboardShell({
                             </p>
                         </div>
                     </div>
-                    <div className="min-w-0">
+                    <div className="min-w-0 [overflow-wrap:anywhere]">
                         <div className="mb-6 min-w-0">
                             <h1 className="break-words text-2xl sm:text-[2.15rem]">{title}</h1>
                             {description ? (

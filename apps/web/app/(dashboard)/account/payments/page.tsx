@@ -26,33 +26,35 @@ async function AccountPaymentsContent() {
             </p>
             {payments.length ? (
                 <div className="mt-4 overflow-hidden rounded-2xl border border-sand bg-white">
-                    <table className="w-full text-left text-sm">
-                        <thead className="bg-ivory text-[0.65rem] uppercase tracking-[0.14em] text-charcoal/50">
-                        <tr>
-                            <th scope="col" className="px-4 py-3 font-semibold">Reference</th>
-                            <th scope="col" className="hidden px-4 py-3 font-semibold sm:table-cell">Booking</th>
-                            <th scope="col" className="hidden px-4 py-3 font-semibold md:table-cell">Provider</th>
-                            <th scope="col" className="px-4 py-3 font-semibold">Amount</th>
-                            <th scope="col" className="px-4 py-3 font-semibold">Status</th>
-                        </tr>
-                        </thead>
-                        <tbody className="divide-y divide-sand/70">
-                        {payments.map((payment) => (
-                            <tr key={payment.id}>
-                                <td className="px-4 py-3">
-                                    <p className="font-mono text-xs text-forest">{payment.reference}</p>
-                                    <p className="text-[0.65rem] text-charcoal/45">{formatDateTime(payment.createdAt)}</p>
-                                </td>
-                                <td className="hidden px-4 py-3 font-mono text-xs text-charcoal/60 sm:table-cell">{payment.bookingReference}</td>
-                                <td className="hidden px-4 py-3 text-xs text-charcoal/60 md:table-cell">{payment.provider.replace("_", " ")}</td>
-                                <td className="px-4 py-3 font-medium text-forest">{formatCurrency(payment.amount, payment.currency)}</td>
-                                <td className="px-4 py-3">
-                                    <Badge tone={paymentStatusMeta(payment.status).tone}>{paymentStatusMeta(payment.status).label}</Badge>
-                                </td>
+                    <div className="max-w-full overflow-x-auto">
+                        <table className="w-full min-w-[28rem] text-left text-sm">
+                            <thead className="bg-ivory text-[0.65rem] uppercase tracking-[0.14em] text-charcoal/50">
+                            <tr>
+                                <th scope="col" className="px-4 py-3 font-semibold">Reference</th>
+                                <th scope="col" className="hidden px-4 py-3 font-semibold sm:table-cell">Booking</th>
+                                <th scope="col" className="hidden px-4 py-3 font-semibold md:table-cell">Provider</th>
+                                <th scope="col" className="px-4 py-3 font-semibold">Amount</th>
+                                <th scope="col" className="px-4 py-3 font-semibold">Status</th>
                             </tr>
-                        ))}
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody className="divide-y divide-sand/70">
+                            {payments.map((payment) => (
+                                <tr key={payment.id}>
+                                    <td className="px-4 py-3">
+                                        <p className="break-all font-mono text-xs text-forest">{payment.reference}</p>
+                                        <p className="text-[0.65rem] text-charcoal/45">{formatDateTime(payment.createdAt)}</p>
+                                    </td>
+                                    <td className="hidden px-4 py-3 font-mono text-xs text-charcoal/60 sm:table-cell">{payment.bookingReference}</td>
+                                    <td className="hidden px-4 py-3 text-xs text-charcoal/60 md:table-cell">{payment.provider.replace("_", " ")}</td>
+                                    <td className="px-4 py-3 font-medium text-forest">{formatCurrency(payment.amount, payment.currency)}</td>
+                                    <td className="px-4 py-3">
+                                        <Badge tone={paymentStatusMeta(payment.status).tone}>{paymentStatusMeta(payment.status).label}</Badge>
+                                    </td>
+                                </tr>
+                            ))}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             ) : (
                 <div className="mt-4">

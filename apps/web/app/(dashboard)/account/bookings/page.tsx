@@ -37,9 +37,9 @@ function BookingRow({ booking }: { booking: Booking }) {
                     <div className="flex flex-wrap items-center gap-2">
                         <Badge tone={bookingStatusMeta(booking.status).tone}>{bookingStatusMeta(booking.status).label}</Badge>
                         <Badge tone={paymentStatusMeta(booking.paymentStatus).tone}>{paymentStatusMeta(booking.paymentStatus).label}</Badge>
-                        <span className="font-mono text-[0.68rem] text-charcoal/45">{booking.reference}</span>
+                        <span className="break-all font-mono text-[0.68rem] text-charcoal/45">{booking.reference}</span>
                     </div>
-                    <h3 className="mt-2 text-lg">{booking.propertyName}</h3>
+                    <h3 className="mt-2 break-words text-lg">{booking.propertyName}</h3>
                     <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-charcoal/60">
             <span className="inline-flex items-center gap-1.5">
               <CalendarDays className="h-3.5 w-3.5 text-antique" aria-hidden="true" />
