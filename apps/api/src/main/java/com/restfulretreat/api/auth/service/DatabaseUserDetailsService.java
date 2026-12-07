@@ -50,7 +50,7 @@ public class DatabaseUserDetailsService implements UserDetailsService {
         return User.withUsername(appUser.getEmail())
                 .password(appUser.getPasswordHash())
                 .authorities(authorities.toArray(String[]::new))
-                .disabled(!appUser.isActive())
+                .disabled(!appUser.isActive() || !appUser.isEmailVerified())
                 .build();
     }
 }
