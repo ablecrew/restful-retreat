@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     title: "Authenticated",
 };
 
-export const dynamic = "force-dynamic";
+export const instant = false;
 
 export default async function AuthSuccessPage() {
     const user = await getSessionUser();
