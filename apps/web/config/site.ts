@@ -50,6 +50,7 @@ export const superAdminNav = [
     { href: "/super-admin/assistant", label: "Assistant knowledge" },
     { href: "/super-admin/notifications", label: "Notifications" },
     { href: "/super-admin/contact-enquiries", label: "Contact enquiries" },
+    { href: "/super-admin/api-inventory", label: "API inventory" },
 ] as const;
 
 export const adminNav = [
@@ -61,7 +62,6 @@ export const adminNav = [
     { href: "/super-admin/assistant", label: "Assistant knowledge" },
     { href: "/super-admin/notifications", label: "Notifications" },
     { href: "/super-admin/contact-enquiries", label: "Contact enquiries" },
-    { href: "/admin/api-inventory", label: "API inventory" },
 ] as const;
 
 export const legalLinks = [
