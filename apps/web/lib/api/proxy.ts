@@ -115,11 +115,19 @@ export function forwardResponseHeaders(source: Headers): Headers {
 }
 
 export async function proxyToBackend(request: Request, path: string[]): Promise<Response> {
+    return proxyToBackendPath(request, `/api/v1/${path.map(encodeURIComponent).join("/")}`);
+}
+
+/** Proxy OAuth2 authorization and callback paths through the frontend origin so SESSION cookies remain first-party. */
+export async function proxyToBackendPath(request: Request, backendPath: string): Promise<Response> {
     const origin = backendOrigin();
     if (!origin) return backendNotConfigured();
 
     const url = new URL(request.url);
     const method = request.method.toUpperCase();
+    const path = backendPath.startsWith("/api/v1/")
+        ? backendPath.slice("/api/v1/".length).split("/")
+        : [];
     const isAssistantStream = method === "POST"
         && /^assistant\/conversations\/[^/]+\/messages\/stream$/.test(path.join("/"));
     const controller = isAssistantStream ? new AbortController() : null;
@@ -145,12 +153,23 @@ export async function proxyToBackend(request: Request, path: string[]): Promise<
     }
 
     try {
-        const upstream = await fetch(buildBackendUrl(origin, path, url.search), init);
+        const upstream = await fetch(`${origin}${backendPath}${url.search}`, init);
         if (assistantHeaderTimer) clearTimeout(assistantHeaderTimer);
+        const headers = forwardResponseHeaders(upstream.headers);
+        const location = headers.get("location");
+        if (location) {
+            try {
+                const target = new URL(location, origin);
+                const backend = new URL(origin);
+                if (target.origin === backend.origin) {
+                    headers.set("location", `${url.origin}${target.pathname}${target.search}${target.hash}`);
+                }
+            } catch { /* retain provider redirect unchanged */ }
+        }
         return new Response(upstream.body, {
             status: upstream.status,
             statusText: upstream.statusText,
-            headers: forwardResponseHeaders(upstream.headers),
+            headers,
         });
     } catch (error) {
         if (assistantHeaderTimer) clearTimeout(assistantHeaderTimer);

@@ -39,15 +39,28 @@ export const ownerNav = [
     { href: "/owner/bookings", label: "Reservations" },
 ] as const;
 
+export const superAdminNav = [
+    { href: "/super-admin", label: "Overview" },
+    { href: "/super-admin/users", label: "Privileged accounts" },
+    { href: "/super-admin/audit-logs", label: "Audit logs" },
+    { href: "/super-admin/all-users", label: "All users" },
+    { href: "/super-admin/properties", label: "Properties" },
+    { href: "/super-admin/payments", label: "Payments" },
+    { href: "/super-admin/amenities", label: "Amenities" },
+    { href: "/super-admin/assistant", label: "Assistant knowledge" },
+    { href: "/super-admin/notifications", label: "Notifications" },
+    { href: "/super-admin/contact-enquiries", label: "Contact enquiries" },
+] as const;
+
 export const adminNav = [
     { href: "/admin", label: "Overview" },
     { href: "/admin/users", label: "Users" },
-    { href: "/admin/properties", label: "Properties" },
-    { href: "/admin/payments", label: "Payments" },
-    { href: "/admin/amenities", label: "Amenities" },
-    { href: "/admin/assistant", label: "Assistant knowledge" },
-    { href: "/admin/notifications", label: "Notifications" },
-    { href: "/admin/contact-enquiries", label: "Contact enquiries" },
+    { href: "/super-admin/properties", label: "Properties" },
+    { href: "/super-admin/payments", label: "Payments" },
+    { href: "/super-admin/amenities", label: "Amenities" },
+    { href: "/super-admin/assistant", label: "Assistant knowledge" },
+    { href: "/super-admin/notifications", label: "Notifications" },
+    { href: "/super-admin/contact-enquiries", label: "Contact enquiries" },
     { href: "/admin/api-inventory", label: "API inventory" },
 ] as const;
 

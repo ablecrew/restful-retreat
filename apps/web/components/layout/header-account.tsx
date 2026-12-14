@@ -24,7 +24,7 @@ export async function HeaderAccount({ variant }: { variant: "desktop" | "mobile"
             <div className="flex items-center gap-2">
                 <Link href={homeFor(user.role)} className={buttonClasses("outline", "sm", "gap-1.5")}>
                     <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
-                    {user.role === "ADMIN" ? "Admin" : user.role === "OWNER" ? "Owner" : "My account"}
+                    {user.role === "SUPER_ADMIN" ? "Super admin" : user.role === "ADMIN" ? "Admin" : user.role === "OWNER" ? "Owner" : "My account"}
                 </Link>
                 <SignOutButton />
             </div>
@@ -47,7 +47,7 @@ export async function HeaderAccount({ variant }: { variant: "desktop" | "mobile"
                 href={homeFor(user.role)}
                 className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-forest hover:bg-white"
             >
-                {user.role === "ADMIN" ? (
+                {user.role === "SUPER_ADMIN" || user.role === "ADMIN" ? (
                     <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 ) : (
                     <House className="h-4 w-4" aria-hidden="true" />

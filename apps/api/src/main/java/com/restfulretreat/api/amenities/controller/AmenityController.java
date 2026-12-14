@@ -35,7 +35,7 @@ public class AmenityController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
     public AmenityResponse createAmenity(
             @Valid @RequestBody CreateAmenityRequest request
     ) {
@@ -43,7 +43,7 @@ public class AmenityController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
     public AmenityResponse updateAmenity(
             @PathVariable UUID id,
             @Valid @RequestBody UpdateAmenityRequest request
@@ -53,7 +53,7 @@ public class AmenityController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
     public void deleteAmenity(@PathVariable UUID id) {
         amenityService.deleteAmenity(id);
     }

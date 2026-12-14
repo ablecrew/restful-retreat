@@ -84,8 +84,34 @@ function FormError({ message }: { message: string | null }) {
     );
 }
 
+function GoogleSignInButton() {
+    return (
+        <a
+            href="/oauth2/authorization/google"
+            className="flex w-full items-center justify-center gap-3 rounded-xl border border-sand bg-white px-4 py-3 text-sm font-semibold text-charcoal transition hover:border-antique hover:bg-champagne/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique focus-visible:ring-offset-2"
+        >
+            <svg aria-hidden="true" viewBox="0 0 48 48" className="h-5 w-5 shrink-0">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 3.06 13.22l7.98 6.19C12.93 13.72 18.02 9.5 24 9.5Z" />
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.96 46.98 31.84 46.98 24.55Z" />
+                <path fill="#FBBC05" d="M11.04 28.59A14.4 14.4 0 0 1 10.27 24c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.55 3.04 10.78l8-6.19Z" />
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.44-4.88 2.3-8.17 2.3-5.98 0-11.07-4.22-12.96-9.91l-8 6.19C6.51 42.62 14.62 48 24 48Z" />
+            </svg>
+            Continue with Google
+        </a>
+    );
+}
+
+function AuthDivider() {
+    return (
+        <div className="relative py-1">
+            <div className="absolute inset-0 flex items-center"><span className="w-full border-t border-sand" /></div>
+            <div className="relative flex justify-center"><span className="bg-ivory px-3 text-xs text-charcoal/45">Or continue with</span></div>
+        </div>
+    );
+}
+
 function dashboardFor(user: PublicUser) {
-    return user.role === "ADMIN" ? "/admin" : user.role === "OWNER" ? "/owner" : "/account";
+    return user.role === "SUPER_ADMIN" ? "/super-admin" : user.role === "ADMIN" ? "/admin" : user.role === "OWNER" ? "/owner" : "/account";
 }
 
 
@@ -200,6 +226,8 @@ export function LoginForm({
                     "Sign in"
                 )}
             </Button>
+            <AuthDivider />
+            <GoogleSignInButton />
             <p className="text-center text-xs text-charcoal/60">
                 New to Restful Retreat?{" "}
                 <Link href="/register" className="font-semibold text-antique hover:text-forest">
@@ -285,6 +313,8 @@ export function RegisterForm() {
     return (
         <form onSubmit={submit} className="space-y-4" noValidate>
             <FormError message={formError} />
+            <GoogleSignInButton />
+            <AuthDivider />
             <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="First name" htmlFor="register-first-name" error={errors.firstName} required>
                     <Input

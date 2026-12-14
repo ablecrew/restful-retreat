@@ -19,7 +19,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/admin/users")
-@PreAuthorize("hasRole('ADMIN')")
+@PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
 public class AdminUserController {
 
     private final AdminUserService adminUserService;
@@ -52,6 +52,7 @@ public class AdminUserController {
     }
 
     @PatchMapping("/{userId}/roles")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public AdminUserResponse updateRoles(
             @PathVariable UUID userId,
             @Valid @RequestBody UpdateUserRolesRequest request,
@@ -66,6 +67,8 @@ public class AdminUserController {
             @Valid @RequestBody UpdateUserStatusRequest request,
             Authentication authentication
     ) {
-        return adminUserService.updateStatus(userId, request, authentication.getName());
+        boolean actorIsSuperAdmin = authentication.getAuthorities().stream()
+                .anyMatch(authority -> authority.getAuthority().equals("ROLE_SUPER_ADMIN"));
+        return adminUserService.updateStatus(userId, request, authentication.getName(), actorIsSuperAdmin);
     }
 }

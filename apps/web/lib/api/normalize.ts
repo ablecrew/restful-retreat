@@ -364,7 +364,7 @@ export function springPageParams(page?: number, pageSize?: number): Record<strin
     return params;
 }
 
-const ROLE_ORDER: Role[] = ["ADMIN", "OWNER", "GUEST"];
+const ROLE_ORDER: Role[] = ["SUPER_ADMIN", "ADMIN", "OWNER", "GUEST"];
 
 /** Spring authorities ("ROLE_ADMIN", {authority: "ROLE_OWNER"}, "owner") → known roles. */
 export function normalizeRoles(raw: unknown): Role[] {

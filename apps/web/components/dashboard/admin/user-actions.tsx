@@ -13,7 +13,8 @@ import type { Role } from "@/types";
 const ROLES: { role: Role; label: string; description: string }[] = [
     { role: "GUEST", label: "Guest", description: "Book stays and manage their own reservations." },
     { role: "OWNER", label: "Owner", description: "Create and manage properties and rooms." },
-    { role: "ADMIN", label: "Administrator", description: "Full platform management, including other users." },
+    { role: "ADMIN", label: "Administrator", description: "Day-to-day platform operations, excluding privileged account governance." },
+    { role: "SUPER_ADMIN", label: "Super administrator", description: "Platform governance, administrator management and security oversight." },
 ];
 
 /**
@@ -30,7 +31,7 @@ export function RoleEditor({ userId, roles, isSelf }: { userId: string; roles: R
     const changed = selected.length !== roles.length || selected.some((role) => !roles.includes(role));
 
     const toggle = (role: Role) => {
-        if (isSelf && role === "ADMIN") return;
+        if (isSelf && (role === "ADMIN" || role === "SUPER_ADMIN")) return;
         setSelected((current) =>
             current.includes(role) ? current.filter((r) => r !== role) : ROLES.map((r) => r.role).filter((r) => r === role || current.includes(r)),
         );
@@ -79,7 +80,7 @@ export function RoleEditor({ userId, roles, isSelf }: { userId: string; roles: R
             <fieldset className="mt-3 space-y-2">
                 <legend className="sr-only">Assigned roles</legend>
                 {ROLES.map(({ role, label, description }) => {
-                    const locked = isSelf && role === "ADMIN";
+                    const locked = isSelf && (role === "ADMIN" || role === "SUPER_ADMIN");
                     return (
                         <label
                             key={role}
@@ -99,7 +100,7 @@ export function RoleEditor({ userId, roles, isSelf }: { userId: string; roles: R
                             <span>
                 <span className="block text-sm font-semibold text-forest">{label}</span>
                 <span className="block text-xs text-charcoal/60">
-                  {locked ? "You can't remove your own administrator role." : description}
+                  {locked ? "You can't remove your own privileged administrator role." : description}
                 </span>
               </span>
                         </label>

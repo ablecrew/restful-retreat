@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
     return (
-        <html lang="en" className={`${dmSerif.variable} ${manrope.variable}`}>
+        <html lang="en" data-scroll-behavior="smooth" className={`${dmSerif.variable} ${manrope.variable}`}>
         <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <a
             href="#main-content"

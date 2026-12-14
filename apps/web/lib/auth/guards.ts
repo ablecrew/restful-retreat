@@ -7,7 +7,7 @@ import type { PublicUser, Role } from "@/types";
 /** Route-level guards. They improve UX only — the backend enforces access. */
 
 export function homeFor(role: Role): string {
-    return role === "ADMIN" ? "/admin" : role === "OWNER" ? "/owner" : "/account";
+    return role === "SUPER_ADMIN" ? "/super-admin" : role === "ADMIN" ? "/admin" : role === "OWNER" ? "/owner" : "/account";
 }
 
 export async function getSessionUser(): Promise<PublicUser | null> {

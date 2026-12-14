@@ -59,7 +59,9 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(
             org.springframework.security.config.annotation.web.builders.HttpSecurity http,
-            SecurityContextRepository securityContextRepository
+            SecurityContextRepository securityContextRepository,
+            com.restfulretreat.api.auth.service.GoogleOAuth2UserService googleOAuth2UserService,
+            @org.springframework.beans.factory.annotation.Value("${app.frontend.base-url:http://localhost:3000}") String frontendBaseUrl
     ) throws Exception {
 
         http
@@ -81,6 +83,11 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                 )
                 .requestCache(cache -> cache.disable())
+                .oauth2Login(oauth -> oauth
+                        .userInfoEndpoint(userInfo -> userInfo.userService(googleOAuth2UserService))
+                        .defaultSuccessUrl(frontendBaseUrl + "/auth/success", true)
+                        .failureUrl(frontendBaseUrl + "/auth/error?reason=unauthorized")
+                )
 
                 .exceptionHandling(exceptions -> exceptions
                         .authenticationEntryPoint(

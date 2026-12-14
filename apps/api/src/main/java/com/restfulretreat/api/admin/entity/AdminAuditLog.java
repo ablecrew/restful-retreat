@@ -35,6 +35,14 @@ public class AdminAuditLog {
 
     protected AdminAuditLog() {}
 
+    public UUID getId() { return id; }
+    public String getActorEmail() { return actorEmail; }
+    public String getAction() { return action; }
+    public String getTargetType() { return targetType; }
+    public UUID getTargetId() { return targetId; }
+    public String getDetails() { return details; }
+    public OffsetDateTime getCreatedAt() { return createdAt; }
+
     public AdminAuditLog(String actorEmail, String action, String targetType,
                          UUID targetId, String details) {
         this.actorEmail = actorEmail;

@@ -1,4 +1,4 @@
-export type Role = "GUEST" | "OWNER" | "ADMIN";
+export type Role = "GUEST" | "OWNER" | "ADMIN" | "SUPER_ADMIN";
 /** Backend property statuses (admin status endpoint). Unpublishing = PUBLISHED → DRAFT. */
 export type PropertyStatus = "DRAFT" | "PUBLISHED" | "SUSPENDED" | "ARCHIVED";
 export type ReservationType = "ROOM_ONLY" | "WHOLE_PROPERTY" | "BOTH";
@@ -43,7 +43,7 @@ export interface PublicUser {
     phone: string | null;
     /** Every role the backend grants (Spring authorities without the ROLE_ prefix). */
     roles: Role[];
-    /** Highest-privilege role, used for navigation only (ADMIN > OWNER > GUEST). */
+    /** Highest-privilege role, used for navigation only (SUPER_ADMIN > ADMIN > OWNER > GUEST). */
     role: Role;
     emailVerified: boolean;
     createdAt: string;

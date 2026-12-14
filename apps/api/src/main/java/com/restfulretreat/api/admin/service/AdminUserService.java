@@ -37,7 +37,7 @@ import java.util.stream.Collectors;
 @Service
 public class AdminUserService {
 
-    private static final Set<String> ALLOWED_ROLES = Set.of("GUEST", "OWNER", "ADMIN");
+    private static final Set<String> ALLOWED_ROLES = Set.of("GUEST", "OWNER", "ADMIN", "SUPER_ADMIN");
 
     private final AppUserRepository users;
     private final RoleRepository roles;
@@ -149,8 +149,21 @@ public class AdminUserService {
         // Lock the ADMIN role row first so concurrent administrator removals serialize.
         roles.findByNameForUpdate("ADMIN")
                 .orElseThrow(() -> new IllegalStateException("ADMIN role is missing"));
+        roles.findByNameForUpdate("SUPER_ADMIN")
+                .orElseThrow(() -> new IllegalStateException("SUPER_ADMIN role is missing"));
         AppUser user = users.findByIdForUpdate(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+
+        if (remove.contains("SUPER_ADMIN") && userRoles.existsByUser_IdAndRole_Name(id, "SUPER_ADMIN")
+                && userRoles.countByRole_Name("SUPER_ADMIN") <= 1) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "The last super administrator role cannot be removed.");
+        }
+        if (remove.contains("SUPER_ADMIN") && user.getEmail().equalsIgnoreCase(actorEmail)
+                && userRoles.countByRole_Name("SUPER_ADMIN") <= 1) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "You cannot remove your own last super administrator access.");
+        }
 
         if (remove.contains("ADMIN") && userRoles.existsByUser_IdAndRole_Name(id, "ADMIN")) {
             if (user.getEmail().equalsIgnoreCase(actorEmail)
@@ -158,9 +171,10 @@ public class AdminUserService {
                 throw new ResponseStatusException(HttpStatus.CONFLICT,
                         "You cannot remove your own last administrator access");
             }
-            if (userRoles.countByRole_Name("ADMIN") <= 1) {
+            if (userRoles.countByRole_Name("ADMIN") <= 1
+                    && userRoles.countByRole_Name("SUPER_ADMIN") <= 0) {
                 throw new ResponseStatusException(HttpStatus.CONFLICT,
-                        "The last administrator role cannot be removed");
+                        "At least one privileged platform administrator must remain");
             }
         }
 
@@ -186,7 +200,7 @@ public class AdminUserService {
 
     @Transactional
     public AdminUserResponse updateStatus(UUID id, UpdateUserStatusRequest request,
-                                          String actorEmail) {
+                                          String actorEmail, boolean actorIsSuperAdmin) {
         if (request.active() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "active is required");
         }
@@ -196,15 +210,24 @@ public class AdminUserService {
         }
         AppUser user = users.findByIdForUpdate(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+        if (userRoles.existsByUser_IdAndRole_Name(id, "SUPER_ADMIN")) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "Super administrator accounts are protected from status changes.");
+        }
+        if (userRoles.existsByUser_IdAndRole_Name(id, "ADMIN") && !actorIsSuperAdmin) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "Only the super administrator can change an administrator account status.");
+        }
         if (!request.active() && user.getEmail().equalsIgnoreCase(actorEmail)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "You cannot deactivate your own account");
         }
         if (!request.active() && user.isActive()
                 && userRoles.existsByUser_IdAndRole_Name(id, "ADMIN")
-                && users.countActiveAdmins() <= 1) {
+                && users.countActiveAdmins() <= 1
+                && userRoles.countByRole_Name("SUPER_ADMIN") <= 0) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "The last active administrator account cannot be deactivated");
+                    "At least one active privileged platform administrator must remain");
         }
         user.setActive(request.active());
         String reason = request.reason() == null ? "" : request.reason().trim();

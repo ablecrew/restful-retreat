@@ -12,7 +12,7 @@ import java.util.List; import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/admin/assistant/knowledge")
-@PreAuthorize("hasRole('ADMIN')")
+@PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
 public class AdminAssistantKnowledgeController {
     private final AssistantService service;
     public AdminAssistantKnowledgeController(AssistantService service){this.service=service;}

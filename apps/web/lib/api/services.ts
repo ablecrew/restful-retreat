@@ -449,7 +449,7 @@ export type RoleChange = { addRoles: Role[]; removeRoles: Role[] };
 
 /** Difference between the current and desired role sets, in a stable order. */
 export function roleChange(current: readonly Role[], desired: readonly Role[]): RoleChange {
-    const order: Role[] = ["GUEST", "OWNER", "ADMIN"];
+    const order: Role[] = ["GUEST", "OWNER", "ADMIN", "SUPER_ADMIN"];
     return {
         addRoles: order.filter((role) => desired.includes(role) && !current.includes(role)),
         removeRoles: order.filter((role) => current.includes(role) && !desired.includes(role)),

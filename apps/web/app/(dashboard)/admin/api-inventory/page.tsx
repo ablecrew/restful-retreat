@@ -104,7 +104,7 @@ const groups: Group[] = [
             { method: "GET", path: "/api/v1/admin/stats", auth: "ADMIN", screen: "/admin (users, statuses, revenue by currency)", contract: "Mapped" },
             { method: "GET", path: "/api/v1/admin/users?page&size&search", auth: "ADMIN", screen: "/admin/users (search + pagination)", contract: "Mapped" },
             { method: "GET", path: "/api/v1/admin/users/{userId}", auth: "ADMIN", screen: "/admin/users/[userId]", contract: "Mapped" },
-            { method: "PATCH", path: "/api/v1/admin/users/{userId}/roles", auth: "ADMIN + CSRF", screen: "Role editor — UpdateUserRolesRequest { addRoles, removeRoles }", contract: "Mapped" },
+            { method: "PATCH", path: "/api/v1/admin/users/{userId}/roles", auth: "SUPER_ADMIN + CSRF", screen: "Role editor — UpdateUserRolesRequest { addRoles, removeRoles }", contract: "Mapped" },
             { method: "PATCH", path: "/api/v1/admin/users/{userId}/status", auth: "ADMIN + CSRF", screen: "Activate / deactivate ({ active, status })", contract: "Body unverified" },
         ],
     },

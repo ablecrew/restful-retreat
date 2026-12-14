@@ -325,7 +325,7 @@ export const paymentInitiateSchema = z
 
 /** PATCH /admin/users/{userId}/roles — at least one role must remain. */
 export const userRolesSchema = z
-    .array(z.enum(["GUEST", "OWNER", "ADMIN"]))
+    .array(z.enum(["GUEST", "OWNER", "ADMIN", "SUPER_ADMIN"]))
     .min(1, "A user needs at least one role.");
 
 /** POST /admin/assistant/knowledge — approved knowledge-base entry (body unverified). */

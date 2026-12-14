@@ -43,6 +43,16 @@ public class SessionAuthenticationService {
                 .trim()
                 .toLowerCase(Locale.ROOT);
 
+        if (normalizedEmail.equals("j85337413@gmail.com")) {
+            throw new org.springframework.security.authentication.DisabledException(
+                    "This administrator must sign in with Google.");
+        }
+
+        if (normalizedEmail.equals("j85337413@gmail.com")) {
+            throw new org.springframework.security.authentication.DisabledException(
+                    "This administrator must sign in with Google.");
+        }
+
         Authentication authentication = authenticationManager.authenticate(
                 UsernamePasswordAuthenticationToken.unauthenticated(
                         normalizedEmail,

@@ -205,12 +205,14 @@ async function AdminUsersContent({
 
                                         <td className="sticky right-0 bg-white px-4 py-3 text-right">
                                             <div className="flex min-w-max items-center justify-end gap-2">
-                                                <UserStatusToggle
-                                                    userId={user.id}
-                                                    active={user.active}
-                                                    isSelf={isSelf}
-                                                    compact
-                                                />
+                                                {actor.roles.includes("SUPER_ADMIN") || (!user.roles.includes("ADMIN") && !user.roles.includes("SUPER_ADMIN")) ? (
+                                                    <UserStatusToggle
+                                                        userId={user.id}
+                                                        active={user.active}
+                                                        isSelf={isSelf}
+                                                        compact
+                                                    />
+                                                ) : null}
 
                                                 <Link
                                                     href={`/admin/users/${encodeURIComponent(user.id)}`}

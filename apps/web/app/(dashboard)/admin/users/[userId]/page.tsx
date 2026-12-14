@@ -46,11 +46,21 @@ async function AdminUserContent({ params }: { params: Promise<{ userId: string }
                     <DefinitionRow label="Joined" value={user.createdAt ? formatDate(user.createdAt) : "—"} />
                     {user.lastLoginAt ? <DefinitionRow label="Last sign-in" value={formatDateTime(user.lastLoginAt)} /> : null}
                 </dl>
-                <div className="mt-4 border-t border-sand pt-4">
-                    <UserStatusToggle userId={user.id} active={user.active} isSelf={isSelf} />
-                </div>
+                {(!user.roles.includes("ADMIN") && !user.roles.includes("SUPER_ADMIN") || actor.roles.includes("SUPER_ADMIN") && !user.roles.includes("SUPER_ADMIN")) ? (
+                    <div className="mt-4 border-t border-sand pt-4">
+                        <UserStatusToggle userId={user.id} active={user.active} isSelf={isSelf} />
+                    </div>
+                ) : null}
             </section>
-            <RoleEditor userId={user.id} roles={user.roles} isSelf={isSelf} />
+            {actor.roles.includes("SUPER_ADMIN") ? (
+                <RoleEditor userId={user.id} roles={user.roles} isSelf={isSelf} />
+            ) : (
+                <section className="rounded-2xl border border-sand bg-white p-5">
+                    <h2 className="text-lg">Role assignments</h2>
+                    <p className="mt-2 text-sm text-charcoal/60">Only the super administrator can grant or revoke platform roles.</p>
+                    <div className="mt-3 flex flex-wrap gap-2">{user.roles.map(role => <Badge key={role} tone="accent">{role}</Badge>)}</div>
+                </section>
+            )}
         </div>
     );
 }
