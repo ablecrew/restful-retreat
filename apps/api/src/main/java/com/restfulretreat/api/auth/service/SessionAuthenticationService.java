@@ -1,3 +1,4 @@
+
 package com.restfulretreat.api.auth.service;
 
 import com.restfulretreat.api.auth.dto.LoginRequest;
@@ -42,16 +43,6 @@ public class SessionAuthenticationService {
         String normalizedEmail = request.email()
                 .trim()
                 .toLowerCase(Locale.ROOT);
-
-        if (normalizedEmail.equals("j85337413@gmail.com")) {
-            throw new org.springframework.security.authentication.DisabledException(
-                    "This administrator must sign in with Google.");
-        }
-
-        if (normalizedEmail.equals("j85337413@gmail.com")) {
-            throw new org.springframework.security.authentication.DisabledException(
-                    "This administrator must sign in with Google.");
-        }
 
         Authentication authentication = authenticationManager.authenticate(
                 UsernamePasswordAuthenticationToken.unauthenticated(
